@@ -1,0 +1,1 @@
+{"name":"our-museum","private":true,"type":"module","scripts":{"build":"node build.mjs"},"dependencies":{"@fontsource/instrument-sans":"^6.0.0","@fontsource/instrument-serif":"^6.0.0","esbuild":"^0.28.2","three":"^0.188.0"}}

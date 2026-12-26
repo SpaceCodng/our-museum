@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>Our Museum</title>
+<style>
+/*FONTS*/
+:root{--ink:#f6f1e8;--mute:#aaa59c;--pill:rgba(26,26,30,.82);--rose:#c93460;--serif:"Instrument Serif","Times New Roman",serif;--sans:"Instrument Sans",system-ui,sans-serif}
+*{box-sizing:border-box;margin:0}html,body{height:100%;overflow:hidden;background:#20222a;color:var(--ink);font:500 14px/1.45 var(--sans);-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;outline:none}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid #f0b7c6;outline-offset:3px}[hidden]{display:none!important}
+#load{position:fixed;inset:0;z-index:30;display:grid;place-content:center;justify-items:center;text-align:center;background:linear-gradient(170deg,#474a5a,#2a2c37 55%,#1f2129);transition:opacity .9s}
+#load h1{font:400 clamp(52px,11vw,92px)/1 var(--serif);letter-spacing:-.015em;padding:0 16px}
+.ft{display:flex;gap:16px;margin-top:20px;color:#c4c2c8;font-size:15px}.ft i{font:italic 400 21px/1.1 var(--serif);color:var(--ink);margin-left:5px}.ft span+span{border-left:1px solid #777a88;padding-left:16px}
+.bar{width:min(300px,70vw);height:2px;background:#5b5e6c;margin-top:44px}.bar b{display:block;height:100%;width:0;background:var(--ink);transition:width .25s}.pc{width:min(300px,70vw);display:flex;justify-content:space-between;color:#b4b3bb;font-size:12.5px;margin-top:9px;font-variant-numeric:tabular-nums}
+#door{position:fixed;inset:auto 0 0;z-index:12;display:flex;flex-direction:column;align-items:center;gap:14px;padding:0 16px max(5vh,28px,env(safe-area-inset-bottom));transition:opacity .5s}
+.who{display:flex;background:var(--pill);border-radius:99px;padding:4px}.who button{padding:10px 18px;border-radius:99px;color:#c9c5be;min-height:44px}.who button[aria-pressed=true]{background:var(--ink);color:#25221f}
+.go{background:var(--rose);color:#fff;border-radius:99px;padding:15px 30px;font-size:16px;font-weight:600;box-shadow:0 5px 0 #8e2141;transition:transform .12s,box-shadow .12s}.go:hover{transform:translateY(-1px)}.go:active{transform:translateY(4px);box-shadow:0 1px 0 #8e2141}
+#hud{position:fixed;inset:0;z-index:10;pointer-events:none;transition:opacity .4s}#hud>*{pointer-events:auto}#hud.off{opacity:0}#hud.off>*{pointer-events:none}
+.tr{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;display:flex;gap:8px}
+.ic{height:44px;min-width:44px;padding:0 13px;border-radius:99px;background:var(--pill);display:inline-flex;align-items:center;justify-content:center;gap:8px;color:var(--ink)}.ic:hover{background:#34343a}.ic svg{width:19px;height:19px;flex:none}
+#cnt{position:absolute;top:max(14px,env(safe-area-inset-top));left:14px;height:44px;padding:0 16px;border-radius:99px;background:var(--pill);display:flex;align-items:center;gap:7px;font-variant-numeric:tabular-nums}
+#tip{position:absolute;left:50%;bottom:max(26px,env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--pill);border-radius:99px;padding:11px 20px;white-space:nowrap;transition:opacity .6s;pointer-events:none!important}
+kbd{font:600 11.5px var(--sans);background:rgba(255,255,255,.16);border-radius:5px;padding:2px 7px;margin-left:7px}
+.fl{position:fixed;left:0;top:0;z-index:8;will-change:transform;pointer-events:none}
+.fl>div{transform:translate(-50%,-100%)}
+#act{z-index:11}#act button{pointer-events:auto;transform:translate(-50%,-50%);background:var(--pill);border-radius:99px;padding:11px 17px;white-space:nowrap;min-height:44px}#act button:hover{background:#3a3a41}
+.tag{background:rgba(32,32,36,.86);border-radius:7px;padding:3px 9px;font-size:12.5px;font-weight:600;white-space:nowrap;width:max-content;margin:auto;position:relative}.tag:before{content:"";display:inline-block;width:6px;height:6px;border-radius:9px;background:#4fd1b5;margin-right:6px;vertical-align:2px}
+.say{background:#fdfcfa;color:#2c2926;border-radius:13px;padding:8px 14px;font-size:15.5px;margin-bottom:9px;max-width:min(270px,64vw);width:max-content;position:relative;text-align:center;opacity:0;scale:.85;transform-origin:50% 100%;transition:opacity .25s,scale .3s cubic-bezier(.2,1.4,.4,1)}.say.on{opacity:1;scale:1}.say:after{content:"";position:absolute;left:50%;bottom:-5px;width:11px;height:11px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:2px}
+#view{position:fixed;inset:0;z-index:14;pointer-events:none}#view>*{pointer-events:auto}
+.vp{position:absolute;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--pill);border-radius:99px;padding:7px 15px;font-size:13px}
+.cap{position:absolute;left:50%;bottom:max(22px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;gap:6px;background:var(--pill);border-radius:99px;padding:5px;max-width:calc(100vw - 20px)}
+.cap .t{text-align:center;padding:2px 12px;min-width:min(210px,44vw)}.cap .t b{display:block;font:400 22px/1.15 var(--serif);border-radius:4px;user-select:text;-webkit-user-select:text}.cap .t b[contenteditable]{outline:1px dashed rgba(255,255,255,.35);outline-offset:3px;cursor:text}.cap .t small{color:var(--mute);font-size:12px}
+.cap .ic{background:none}.cap .ic:hover{background:#3d3d44}
+#fade{position:fixed;inset:0;background:#0d0b0b;opacity:0;pointer-events:none;z-index:20;transition:opacity .55s}
+#skip{position:fixed;right:18px;bottom:max(22px,env(safe-area-inset-bottom));z-index:15}
+#set{position:fixed;inset:0;z-index:40;border:0;padding:0;margin:auto;width:min(470px,calc(100vw - 24px));max-height:min(720px,calc(100dvh - 24px));height:max-content;overflow:auto;background:#f8f3ea;color:#2f2925;border-radius:16px;user-select:text;-webkit-user-select:text}#set::backdrop{background:rgba(16,14,16,.62)}
+#set form{padding:26px 26px 22px;display:grid;gap:15px}#set h2{font:400 36px/1.05 var(--serif)}#set p{color:#6b6058;font-size:13.5px}#set label{display:grid;gap:5px;font-size:13px;font-weight:600}#set input,#set textarea{width:100%;font-weight:400;font-size:16px;background:#fff;border:1px solid #d9cdbb;border-radius:9px;padding:10px 12px;resize:vertical}#set input:focus,#set textarea:focus{outline:2px solid var(--rose);outline-offset:0;border-color:transparent}
+#set .two{display:grid;grid-template-columns:1fr 1fr;gap:12px}#set .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;padding-top:4px}#set .row .go{font-size:15px;padding:12px 22px}#set .gh{padding:12px 16px;border-radius:99px;font-weight:600;min-height:44px}#set .gh:hover{background:#ebe1d0}
+#joy{position:fixed;z-index:9;width:112px;height:112px;margin:-56px;border-radius:50%;background:rgba(30,30,34,.26);border:1.5px solid rgba(255,255,255,.42);pointer-events:none}#joy i{position:absolute;left:50%;top:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:rgba(255,255,255,.82)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.vh:focus-within{clip-path:none;width:auto;height:auto;left:20px;bottom:20px;z-index:30;background:var(--pill);padding:10px;border-radius:10px}.vh button{padding:8px 14px}
+@media(max-width:620px){.lbl{display:none}#tip{font-size:13px;padding:9px 15px}}
+</style></head>
+<body>
+<canvas id="c" tabindex="0" aria-label="3D museum. Use the arrow keys or W A S D to walk, E to view a photo, F to sit."></canvas>
+<div id="load"><h1 data-f="title"></h1><div class="ft"><span>From<i data-f="from"></i></span><span>To<i data-f="to"></i></span></div><div class="bar"><b></b></div><div class="pc"><span>Preparing the collection</span><span id="pct">0%</span></div></div>
+<div id="door" hidden><div class="who" role="group" aria-label="Walk in as"><button data-w="F" aria-pressed="true">Walk in as <span data-f="to"></span></button><button data-w="M" aria-pressed="false">as <span data-f="from"></span></button></div><button class="go" id="open">Open the doors</button></div>
+<div id="hud" class="off"><div id="cnt" aria-label="Photos seen"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M7.5 16l3-4 2.5 3 1.5-2 2 3"/></svg><span></span></div>
+<div class="tr"><button class="ic" id="hold" aria-pressed="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 20.5C-1.5 12.5 5 3 12 8.2 19 3 25.500 12.500 12 20.500z"/></svg><span class="lbl">Let go</span></button><button class="ic" id="snd" aria-label="Music"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500z"/><path class="w" d="M15.500 9a4.200 4.200 0 010 6M18 6.500a8 8 0 010 11"/></svg></button><button class="ic" id="edit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20l1-4.500L16 4.500 19.500 8 8.500 19z"/></svg><span class="lbl">Make it yours</span></button></div><div id="tip"></div></div>
+<div class="fl" id="tag" hidden><div><div class="say"></div><div class="tag"></div></div></div>
+<div class="fl" id="act" hidden><button></button></div>
+<div id="view" hidden><div class="vp">Viewing</div><div class="cap"><button class="ic" id="prev" aria-label="Previous photo">←</button><div class="t"><b></b><small></small></div><button class="ic" id="next" aria-label="Next photo">→</button><button class="ic" id="shut" aria-label="Close photo">✕</button></div></div>
+<button class="ic" id="skip" hidden>Skip</button><div id="joy" hidden><i></i></div><div id="fade"></div>
+<div class="vh" id="yn" hidden><button data-a="yes">Yes</button><button data-a="no">No</button></div>
+<dialog id="set"><form method="dialog"><div><h2>Make it yours</h2><p>Changes show up in the museum straight away. To rename a photo, open it and tap its title.</p></div>
+<div class="two"><label>From<input name="from" maxlength="24" autocomplete="off"></label><label>To<input name="to" maxlength="24" autocomplete="off"></label></div>
+<label>Words on the plaque<textarea name="plaque" rows="3" maxlength="170"></textarea></label><label>The question at the end<input name="question" maxlength="60" autocomplete="off"></label><label>When the answer is yes<input name="yes" maxlength="40" autocomplete="off"></label><label>Your song, if you have the audio file<input name="song" type="file" accept="audio/*"></label>
+<div class="row"><button type="button" class="go" id="save">Save the gift file</button><button class="gh" value="ok">Keep editing later</button></div><p>The gift file is a finished copy with your changes and no edit button.</p></form></dialog>
+<script id="cfg" type="application/json">/*CFG*/</script>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>/*APP*/</script>
+</body></html>

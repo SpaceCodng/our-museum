@@ -1,0 +1,5 @@
+node_modules/
+dist/
+site/
+# personal photos stay out of the source branch
+assets/photos.json
