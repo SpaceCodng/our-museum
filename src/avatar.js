@@ -112,7 +112,7 @@ export class Avatar{
     this.blob=new THREE.Mesh(new THREE.PlaneGeometry(.95,.8),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(c),transparent:true,depthWrite:false}));this.blob.rotation.x=-Math.PI/2;this.blob.position.y=.006;this.root.add(this.blob);
     // state
     this.pos=this.root.position;this.yaw=0;this.speed=0;this.phase=0;this.w={idle:1};this.state='idle';this.t=Math.random()*9;this.blink=2;this.mood='open';this.look=null;this.hold=null;
-    this.lh=0;this.lp=0;this.hw=0;this.uaL=J.armUL.distanceTo(J.armFL);this.faL=J.armFL.distanceTo(J.handL);this.thL=J.legUL.distanceTo(J.legLL);this.shL=J.legLL.distanceTo(J.footL);
+    this.lh=0;this.lp=0;this.hw=0;this.spark=0;this.sparkOn=false;this.sparkSide='R';this.uaL=J.armUL.distanceTo(J.armFL);this.faL=J.armFL.distanceTo(J.handL);this.thL=J.legUL.distanceTo(J.legLL);this.shL=J.legLL.distanceTo(J.footL);
     this.scale=J.pelvis.y/.93;this.P={};this.out=new Float32Array(N);
     this.bd={U:{L:V(.70711,-.70711,0),R:V(-.70711,-.70711,0)}};this.crossfade=1;
   }
@@ -163,6 +163,14 @@ export class Avatar{
       if(F){this.set(P,'hL',.13,1.46,.30);this.set(P,'hR',-.13,1.46,.30);this.set(P,'pL',1,-.45,.1);this.set(P,'pR',-1,-.45,.1);this.set(P,'rL',0,0,0);this.set(P,'heR',.08,.42,.16);this.set(P,'chR',.05,0,0)}
       else{this.set(P,'hL',.1,1.1,.34);this.set(P,'hR',-.1,1.2,.35);this.set(P,'pL',1,-.35,-.1);this.set(P,'pR',-1,-.35,-.1);this.set(P,'heR',.24,.34,.12);this.set(P,'chR',.08,0,0)}
       P[IX.pelR+2]+=sw}
+    {P=mk('cheer');P.set(this.P.idle);const b=Math.abs(Math.sin(t*5.2)),w=Math.sin(t*5.2)*.03; // arms up
+      for(const[c,e]of[['L',1],['R',-1]]){this.set(P,'h'+c,e*(.27*s)+w,J.armUL.y+.4*s+b*.05,.12);this.set(P,'p'+c,e,-.3,-.2);this.set(P,'r'+c,0,0,0)}P[1]=-.02+b*.018;this.set(P,'heR',-.22,0,w);this.set(P,'chR',-.06,0,0)}
+    {P=mk('ears');P.set(this.P.idle);const hc=this.headO.y,b=Math.sin(t*7)*.004; // too loud!
+      for(const[c,e]of[['L',1],['R',-1]]){this.set(P,'h'+c,e*(.088*this.hs+.045),hc-.1+b,.03);this.set(P,'p'+c,e,-.55,.25);this.set(P,'r'+c,-.2,0,-e*.25)}this.set(P,'heR',.12,0,Math.sin(t*2)*.03);this.set(P,'chR',.08,0,0);P[1]-=.02}
+    {P=mk('dance');P.set(this.P.idle);const w=Math.sin(t*1.9),y=J.armUL.y; // slow dance
+      if(F){this.set(P,'hL',.15,1.40,.34);this.set(P,'hR',-.15,1.40,.34);this.set(P,'pL',1,-.6,-.1);this.set(P,'pR',-1,-.6,-.1);this.set(P,'heR',-.12,0,w*.05)}
+      else{this.set(P,'hL',.15,1.0,.33);this.set(P,'hR',-.15,1.0,.33);this.set(P,'pL',1,-.35,-.3);this.set(P,'pR',-1,-.35,-.3);this.set(P,'heR',.16,0,-w*.05)}
+      const o=F?-1:1;P[0]=w*.035*o;this.set(P,'pelR',0,0,w*.05*o);P[IX.fL+1]+=Math.max(0,w*o)*.03;P[IX.fR+1]+=Math.max(0,-w*o)*.03}
     {P=mk('wave');P.set(this.P.idle);this.set(P,'hR',-.34*s-Math.sin(t*9)*.05,J.armUL.y+.2,.17);this.set(P,'pR',-1,-1,-.1);this.set(P,'rR',0,0,0)}
   }
   ik(up,lo,len1,len2,dirB,poleB,S,T,pole,parentQ){ // two-bone IK in root space
@@ -188,10 +196,11 @@ export class Avatar{
     b.head.quaternion.copy(E('heR',.6)).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(this.lp*.6,this.lh*.5,0,'YXZ')));
     const pq=b.pelvis.quaternion.clone(),cq=pq.clone().multiply(b.spine.quaternion).multiply(b.chest.quaternion);
     const pp=b.pelvis.position,cp=pp.clone().add(b.spine.position.clone().applyQuaternion(pq));cp.add(b.chest.position.clone().applyQuaternion(pq.clone().multiply(b.spine.quaternion)));
-    this.hw+=((this.hold?1:0)-this.hw)*(1-Math.exp(-dt*7));if(this.hold)this.lastHold=this.hold;
+    this.spark+=((this.sparkOn?1:0)-this.spark)*(1-Math.exp(-dt*6));this.hw+=((this.hold?1:0)-this.hw)*(1-Math.exp(-dt*7));if(this.hold)this.lastHold=this.hold;
     for(const c of['L','R']){const e=c==='L'?1:-1;
       const S=cp.clone().add(b['armU'+c].position.clone().applyQuaternion(cq)),T=g('h'+c),pl=g('p'+c);
       if(this.lastHold&&this.lastHold.side===c&&this.hw>.01){const q=this.lastHold.at.clone().sub(this.pos).applyAxisAngle(V(0,1,0),-this.yaw);T.lerp(q,this.hw)}
+      if(this.spark>.01&&this.sparkSide===c){T.lerp(V(e*(.27+Math.cos(t*2.6)*.09),J.armUL.y+.05+Math.sin(t*2.6)*.09,.36),this.spark);pl.lerp(V(e*.5,-1,-.35),this.spark)}
       const q2=this.ik(b['armU'+c],b['armF'+c],this.uaL,this.faL,V(e*.70711,-.70711,0),V(0,0,-1),S,T,pl,cq);b['hand'+c].quaternion.copy(E('r'+c));
       const H=pp.clone().add(b['legU'+c].position.clone().applyQuaternion(pq)),l1=V(0,J.legLL.y-J.legUL.y,J.legLL.z).normalize();
       const s2=this.ik(b['legU'+c],b['legL'+c],this.thL,this.shL,V(0,-1,0),V(0,0,1),H,g('f'+c),g('k'+c),pq);
