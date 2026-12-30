@@ -1,10 +1,11 @@
 {
  "from": "Shahil",
- "to": "My Love",
+ "to": "Chocolate Girl",
  "title": "Our Museum",
  "plaque": "A little museum of us. Every wall, every light, every photo in here is you and me.",
  "question": "Will you be mine, always?",
  "yes": "you and me, always",
+ "wish": ["Happy New Year", "2027"],
  "sealed": false,
  "song": "",
  "captions": {}

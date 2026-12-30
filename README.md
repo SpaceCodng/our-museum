@@ -18,6 +18,6 @@ npm run build
 
 - `dist/Our Museum.html` is a single file with the edit panel.
 - `site/index.html` is the website copy, published from the `gh-pages` branch.
-- `src/config.json` holds the names, plaque and question. `src/world.js` lists the photos and their titles.
+- `src/config.json` holds the names, plaque, question and the greeting in the sky (`wish`; leave it as `[]` to turn it off). `src/world.js` lists the photos and their titles.
 - `src/garden.js` is the night garden and its crackers, `src/fx.js` their sounds.
 - `python tools/avatars.py` rebuilds the two characters (needs numpy).
