@@ -2,7 +2,7 @@ import * as THREE from 'three';
 export const HALL={x:10,z0:0,z1:-33,h:5.2};
 export const SCREEN={x:0,y:2.45,z:-32.86,w:6.4,h:3.6};
 export const BENCH={x:0,z:-26.6,w:2.3,d:.52,h:.47};
-export const EXIT={x:7,z:-33};
+export const EXIT={x:7,z:-33},DOOR27={x:-7,z:-33};
 export const STAGE={him:[-2.75,-29.9],her:[-1.75,-29.9]};
 // id, title, date   (titles are editable inside the app)
 export const PHOTOS={
@@ -117,6 +117,13 @@ export function buildWorld(scene,photoTex,cfg){
    const {x,z}=EXIT,m=new THREE.Mesh(new THREE.PlaneGeometry(2,3),new THREE.MeshBasicMaterial({map:tex(c),toneMapped:false}));m.position.set(x,1.5,z+.03);S.add(m);W.exit=m;box(.13,3.1,.16,dark,x-1.06,1.55,z+.06);box(.13,3.1,.16,dark,x+1.06,1.55,z+.06);box(2.25,.13,.16,dark,x,3.08,z+.06);
    const s=text(2.4,.42,(g,w,h)=>{g.textAlign='center';g.fillStyle='#2b2722';g.font=serif(118);g.fillText('The night garden',w/2,h*.68)});s.position.set(x,3.45,z+.014);S.add(s);
    const fl=new THREE.Mesh(new THREE.PlaneGeometry(2.6,2.6),new THREE.MeshBasicMaterial({map:poolT,color:'#b58cff',transparent:true,opacity:.35,blending:THREE.AdditiveBlending,depthWrite:false}));fl.rotation.x=-Math.PI/2;fl.position.set(x,.008,z+1.3);S.add(fl)}
+  // a door to the 2027 room
+  {const [c,g]=cv(512,768),q=g.createRadialGradient(256,300,30,256,380,480);q.addColorStop(0,'#fff3d8');q.addColorStop(.5,'#efc48c');q.addColorStop(1,'#8a4a4a');g.fillStyle=q;g.fillRect(0,0,512,768);g.fillStyle='#5b2740';g.beginPath();g.moveTo(0,768);g.lineTo(0,640);g.quadraticCurveTo(256,560,512,640);g.lineTo(512,768);g.fill();
+   ['#3f6fa8','#c23a5e','#b8478f','#dc8f2c','#d1a72e','#2f8a86','#5a8048','#7357ad','#c4632c','#a8432f','#7f2c49','#262d49'].forEach((k,i)=>{const a=(i-5.5)/5.5,x=256+Math.sin(a*1.32)*222,h=190+Math.abs(a)**2*190,w=9+Math.cos(a*1.32)*25,y=596+Math.abs(a)**2*34;g.fillStyle='#fbf1dd';g.fillRect(x-w/2-3,y-h-4,w+6,h+4);g.fillStyle=k;g.fillRect(x-w/2,y-h,w,h);g.fillStyle='rgba(255,226,160,.9)';g.fillRect(x+w*.2,y-h*.48,3,3)});g.fillStyle='#7a2743';g.textAlign='center';g.font=serif(168);g.fillText('2027',256,186);
+   const {x,z}=DOOR27,m=new THREE.Mesh(new THREE.PlaneGeometry(2,3),new THREE.MeshBasicMaterial({map:tex(c),toneMapped:false}));m.position.set(x,1.5,z+.03);S.add(m);W.exit27=m;box(.13,3.1,.16,dark,x-1.06,1.55,z+.06);box(.13,3.1,.16,dark,x+1.06,1.55,z+.06);box(2.25,.13,.16,dark,x,3.08,z+.06);
+   const s=text(2.4,.42,(g,w,h)=>{g.textAlign='center';g.fillStyle='#2b2722';g.font=serif(118);g.fillText('Twelve doors',w/2,h*.68)});s.position.set(x,3.45,z+.014);S.add(s);
+   const fl=new THREE.Mesh(new THREE.PlaneGeometry(2.6,2.6),new THREE.MeshBasicMaterial({map:poolT,color:'#ffc07a',transparent:true,opacity:.4,blending:THREE.AdditiveBlending,depthWrite:false}));fl.rotation.x=-Math.PI/2;fl.position.set(x,.008,z+1.3);S.add(fl);
+   const o=text(3,.46,(g,w,h)=>{g.textAlign='center';g.fillStyle='#2b2722';g.font=serif(112);g.fillText('Out to Hyderabad',w/2,h*.7)});o.position.set(0,3.78,-.014);o.rotation.y=Math.PI;S.add(o)}
   // cinema
   {const {x,y,z,w,h}=SCREEN;box(w+.24,h+.24,.12,dark,x,y,z-.075);const [c,g]=cv(1280,720);const t=tex(c);t.generateMipmaps=false;t.minFilter=THREE.LinearFilter;const m=new THREE.Mesh(new THREE.PlaneGeometry(w,h),new THREE.MeshBasicMaterial({map:t,toneMapped:false}));m.position.set(x,y,z);S.add(m);W.screen={mesh:m,c,g,t};
    const [gc,gg]=cv(256,256),rg=gg.createRadialGradient(128,128,10,128,128,128);rg.addColorStop(0,'rgba(255,240,220,.6)');rg.addColorStop(1,'rgba(255,240,220,0)');gg.fillStyle=rg;gg.fillRect(0,0,256,256);const gm=new THREE.Mesh(new THREE.PlaneGeometry(w*1.75,h*2),new THREE.MeshBasicMaterial({map:tex(gc),transparent:true,opacity:.22,blending:THREE.AdditiveBlending,depthWrite:false}));gm.position.set(x,y,z-.12);S.add(gm);W.glow=gm;

@@ -8,5 +8,19 @@
  "wish": ["Happy New Year", "2027"],
  "sealed": false,
  "song": "",
- "captions": {}
+ "captions": {},
+ "months": {
+  "1": {"letter": "The first door. A whole new year, and I get to spend it with you."},
+  "2": {"letter": "Every month has hearts in it. This one just shows them."},
+  "3": {"letter": "More colour, more photos, more of your laugh."},
+  "4": {"letter": "Mangoes, long evenings, and you."},
+  "5": {"letter": "Even the sun is trying to get your attention."},
+  "6": {"letter": "First rain, one umbrella, very close together."},
+  "7": {"letter": "Paper boats, wet roads, hot chai."},
+  "8": {"letter": "You still give me butterflies."},
+  "9": {"letter": "Flowers, because it is a normal day and you exist."},
+  "10": {"letter": "Lights everywhere, and I am still looking at you."},
+  "11": {"letter": "The month our first photos came from. Look how far we are."},
+  "12": {"letter": "The last door of the year. Thank you for walking through all of them with me."}
+ }
 }

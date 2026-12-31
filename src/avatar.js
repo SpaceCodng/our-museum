@@ -150,6 +150,13 @@ export class Avatar{
       this.set(P,'pel',0,dy,-.02);this.set(P,'pelR',-.1,0,0);this.set(P,'spR',.09,0,0);this.set(P,'chR',.04+b*.01,0,0);this.set(P,'heR',-.03,Math.sin(t*.5)*.04,0);
       for(const e of[1,-1]){const c=e>0?'L':'R';this.set(P,'f'+c,e*(F?.07:.12),J.footL.y,this.thL*.93);this.set(P,'t'+c,0,e*.1,0);this.set(P,'k'+c,e*.08,.25,1);
         this.set(P,'h'+c,e*(F?.065:.13),hy+.085+b*.002,this.thL*(F?.62:.72));this.set(P,'p'+c,e*.8,-.35,-.8);this.set(P,'r'+c,.5,0,0)}}
+    {P=mk('drive');P.set(this.P.sit);const y=P[IX.pel+1]+J.armUL.y-.2; // hands on the wheel
+      for(const e of[1,-1]){const c=e>0?'L':'R';this.set(P,'h'+c,e*.14,y,.43);this.set(P,'p'+c,e*.9,-.7,-.2);this.set(P,'r'+c,-.3,0,0)}}
+    {P=mk('swim');P.set(this.P.idle);const k=smooth(.15,1,this.speed/.9),q=t*(2.1+k*1.5),pt=1.12*k,sn=Math.sin(pt),cs=Math.cos(pt),up=.1*k+Math.sin(t*1.9)*.02,py=J.pelvis.y+up,A=J.armUL.y-J.pelvis.y,L=(this.thL+this.shL)*.93;
+      this.set(P,'pel',0,up,-.12*k);this.set(P,'pelR',pt,0,0);this.set(P,'chR',.04,0,0);this.set(P,'heR',-.95*k-.05,0,Math.sin(t*.9)*.03);
+      for(const[c,e]of[['L',1],['R',-1]]){const u=q%6.283,o=Math.max(0,Math.sin(u)),r=.5+.5*Math.cos(u),sy=py+A*cs,sz=A*sn-.12*k,w=Math.sin(t*2.4+(e>0?0:1.2));
+        this.set(P,'h'+c,lerp(e*(.42+w*.07),e*(.12+o*.42),k),lerp(J.armUL.y-.12+w*.03,sy-.08-(1-r)*.1,k),lerp(.24+Math.cos(t*2.4)*.08,sz+.16+r*.4,k));this.set(P,'p'+c,e,-.5,-.3);this.set(P,'r'+c,-.2,0,0);
+        const f=Math.sin(t*(3+k*7)+(e>0?0:Math.PI)),hy=py;this.set(P,'f'+c,e*(.1+.05*(1-k)),lerp(J.footL.y+.16+Math.max(0,f)*.13,hy-L*cs+f*.1,k),lerp(J.footL.z+f*.14,-.12-L*sn,k));this.set(P,'t'+c,lerp(.5,2.3,k),0,0);this.set(P,'k'+c,e*.1,-sn,Math.max(.15,cs))}}
     {P=mk('kneel');this.base(P);const b=Math.sin(t*1.8);const py=-(J.pelvis.y-.56);
       this.set(P,'pel',0,py,-.05);this.set(P,'pelR',.05,0,0);this.set(P,'chR',.03+b*.012,0,0);this.set(P,'heR',-.3,0,0);
       this.set(P,'fL',.11,J.footL.y,.36);this.set(P,'tL',0,.05,0);this.set(P,'kL',.12,.2,1);
