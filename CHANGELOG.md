@@ -5,6 +5,7 @@ All the changes to Our Museum, newest first.
 ## 1.3.0 - 2026-12-31 - Twelve doors and a little town
 
 ### Added
+- New Year: a countdown at real midnight wherever they are in the museum, then the greeting in the sky, and a Happy New Year button under Places from 31 December to 3 January.
 - The 2027 room: a round hall with a door for every month. Each door is locked with a countdown and opens on the 2nd of its month, with a letter and space for that month's photos.
 - A small Hyderabad to walk and drive around, with ten places to find.
 - A red car for two, with a horn, and autos on the ring road.

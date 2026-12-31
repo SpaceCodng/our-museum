@@ -2,6 +2,8 @@
 export const YEAR=2027,DAY=2;
 export const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 let skew=0,fixed=null;
+// seconds since the new year began where they are. minus while it is still the 31st
+let nyShift=0;export const nyTest=s=>{nyShift=s-(now()-new Date(YEAR,0,1))/1000},sinceNY=()=>(now()-new Date(YEAR,0,1))/1000+nyShift;
 export const now=()=>fixed||new Date(Date.now()+skew);
 export const opensOn=m=>new Date(YEAR,m-1,DAY);
 export const isOpen=m=>now()>=opensOn(m);
