@@ -215,5 +215,7 @@ export class Avatar{
     this.root.rotation.y=this.yaw;
     this.blink-=dt;if(this.blink<-.13)this.blink=1.6+Math.random()*3.8;const f=this.mood==='happy'?'happy':this.blink<0?'shut':'open';if(this.headMat.map!==this.face[f])this.headMat.map=this.face[f];
   }
+  // glass bangles, one colour or none
+  bangles(c){if(!this.bg){this.bg=['L','R'].map(s=>{const g=new THREE.Group(),d=this.J['hand'+s].clone().sub(this.J['armF'+s]),l=d.length();g.quaternion.setFromUnitVectors(V(0,0,1),d.clone().normalize());g.position.copy(d);const m=new THREE.MeshStandardMaterial({roughness:.12,metalness:.35,envMapIntensity:2}),au=new THREE.MeshStandardMaterial({color:'#e9b84e',roughness:.2,metalness:.9,envMapIntensity:2}),t=new THREE.TorusGeometry(.0375,.0042,8,26);for(let i=0;i<7;i++){const r=new THREE.Mesh(t,i%6?m:au);r.position.z=-.012-i*.0092;r.scale.setScalar(1+i*.012);r.rotation.x=(i%2?1:-1)*.05;g.add(r)}g.userData.m=m;this.b['armF'+s].add(g);return g})}for(const g of this.bg){g.visible=!!c;if(c)g.userData.m.color.set(c)}}
   top(){return V(this.pos.x,this.pos.y,this.pos.z).add(V(0,this.headO.y+.22+(this.b.pelvis.position.y-this.J.pelvis.y),0))}
 }

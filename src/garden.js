@@ -99,6 +99,8 @@ export class Garden{
     else if(type==='crackle'){ball(90*lite|0,(a,b,c)=>star(a,b,c,C.gold,{tr:5,life:1.2}));ball(330*lite|0,(a,b,c)=>s.add(x+a*R*.86,y+b*R*.86-.9,z+c*R*.86,rnd(-3,3),rnd(-3,3),rnd(-3,3),C.white,1.1,T+.85+rnd(.9),.32,.36,1,2,3));this.at(.8,()=>this.fx.crackle(30,1.1,o.v||1))}
     for(let i=0;i<5;i++)s.add(x+rnd(-R,R)*.4,y+rnd(-R,R)*.4,z,rnd(-.4,.4),rnd(-.2,.3),0,[c1[0]*.5+.4,c1[1]*.5+.4,c1[2]*.5+.4],.045,T+.2,4.5,R*.9,2,-.05,.6)}
   volley(n=3,types,o={}){for(let i=0;i<n;i++)this.rocket((i-(n-1)/2)*Math.min(15,this.wide*.8/n)+rnd(-1,1),rnd(15,21),-44+rnd(-4,4),types&&types[i%types.length],{delay:i*(o.gap??.35),...o})}
+  // rockets borrowed by the town: only the queue, the glow and the sparks run
+  air(T,dt,S,ratio){this.T=T;for(let i=this.q.length-1;i>=0;i--)if(this.q[i]&&T>=this.q[i][0]){const f=this.q.splice(i,1)[0][1];f()}for(let i=0;i<3;i++)this.glow[i]*=Math.exp(-dt*2.6);this.s.flush(T,S,ratio)}
   // ---------------- photo lanterns ----------------
   lanterns(){const ids=Object.keys(this.photos);this.lan=ids.map((id,i)=>{const p=this.photos[id],h=1.3,ar=p.w/p.h,ta=1/h,sx=ar>ta?ta/ar:1,sy=ar>ta?1:ar/ta,P=[],U=[];
       for(let k=0;k<4;k++){const a=k*Math.PI/2,q=(u,v)=>{const r=v?.52:.42,x=(u-.5)*2*r;P.push(x*Math.cos(a)+r*Math.sin(a),(v-.5)*h,-x*Math.sin(a)+r*Math.cos(a));U.push(.5+(u-.5)*sx,.5+(v-.5)*sy)};q(0,0);q(1,0);q(1,1);q(0,0);q(1,1);q(0,1)}const n=new THREE.BufferGeometry();n.setAttribute('position',new THREE.Float32BufferAttribute(P,3));n.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));

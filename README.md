@@ -8,9 +8,11 @@ The door in the back right corner leads to the night garden: light flower pots, 
 
 The door in the back left corner leads to the 2027 room, a round hall with twelve doors. Each one unlocks on the 2nd of its month and has a letter and that month's photos behind it.
 
-The front door leads out to a small Hyderabad: Charminar, Laad Bazaar, Hussain Sagar, the cable bridge, Golconda, HITEC City, The Roastery and our home with a pool. There is a red car to drive. `#2027` and `#town` in the address go straight there, and the Places button goes anywhere.
+The front door leads out to a small Hyderabad: Charminar, Laad Bazaar, Hussain Sagar, the cable bridge, Golconda, HITEC City, The Roastery and a pool house. There is a red car to drive, a boat to take out on the lake, and glass bangles to try on in the bazaar. It is night there when it is night outside, and tapping the sky sends up fireworks over the lake; the Places button switches between night and sunset. `#2027` and `#town` in the address go straight there, and the Places button goes anywhere.
 
-Controls: `W A S D` to walk, drag to look, `Shift` to run, `E` to view a photo, `F` to sit. On a phone, use the left thumb to walk and the right thumb to look.
+**Photo** takes a picture of the two of you wherever you are, to save or share. **Plan a real date**, under Places, writes a message with a place and a day and opens WhatsApp to send it. Nothing is sent by the museum itself.
+
+Controls: `W A S D` to walk, drag to look, `Shift` to run, `E` to view a photo, `F` to sit, `P` for a photo. On a phone, use the left thumb to walk and the right thumb to look.
 
 ## Build
 

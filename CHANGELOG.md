@@ -8,13 +8,19 @@ All the changes to Our Museum, newest first.
 - The 2027 room: a round hall with a door for every month. Each door is locked with a countdown and opens on the 2nd of its month, with a letter and space for that month's photos.
 - A small Hyderabad to walk and drive around, with ten places to find.
 - A red car for two, with a horn, and autos on the ring road.
-- Our home, with a swing and a pool to swim in.
+- The Pool House, with a swing and a pool to swim in.
+- Night in Hyderabad, with city lights, a moon and fireworks over the lake. It follows the real time of day and can be switched under Places.
+- A boat ride on Hussain Sagar.
+- Glass bangles to try on at Laad Bazaar.
+- A photo button: three, two, one, and a picture of the two to save or share.
+- "Plan a real date": pick a place and a day, and send it on WhatsApp.
 - Places to sit together: by the lake, over chai, at The Roastery, by the pool, on the swing and on top of Charminar.
 - A Places button that goes to any part of the museum.
 - Monthly photo folders in `tools/photos.py`, and the letters in the edit panel.
 
 ### Changed
 - Action buttons stay on the screen on phones, even when the thing they belong to is out of view.
+- The town turns its shadows off on slow phones.
 
 ## 1.2.0 - 2026-12-31 - New Year
 
